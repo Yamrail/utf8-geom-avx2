@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenMP runtime for Clang
+        if: matrix.cc == 'clang'
+        run: sudo apt-get update && sudo apt-get install -y libomp-dev
+      - name: Falsification suite and differential test (optimized)
+        run: |
+          ${{ matrix.cc }} -std=gnu11 -O3 -mavx2 -fopenmp -Wall -Wextra -Iinclude -Ibench tests/fuzz_diff_test.c -o fuzz_diff_test
+          ./fuzz_diff_test
+      - name: Same under AddressSanitizer and UBSan
+        run: |
+          ${{ matrix.cc }} -std=gnu11 -O1 -g -mavx2 -fopenmp -fsanitize=address,undefined -fno-sanitize-recover=all -Iinclude -Ibench tests/fuzz_diff_test.c -o fuzz_diff_san
+          ./fuzz_diff_san 12345
+      - name: Build benchmark
+        run: ${{ matrix.cc }} -std=gnu11 -O3 -mavx2 -fopenmp -Wall -Wextra -Iinclude -Ibench bench/utf8_geom_bench.c -o utf8_geom_bench

@@ -1,0 +1,47 @@
+=== HOST INFO ===
+Linux 6.1.0-56-cloud-amd64 x86_64
+Architecture:                            x86_64
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Model name:                              INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+L1d cache:                               384 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                16 MiB (8 instances)
+L3 cache:                                260 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+=== INSTALL & COMPILE ===
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+=== TEST ===
+FALSIFICATION_SUITE: 12/12 PASSED
+SEAM_REGRESSION: PASSED
+DIFFERENTIAL_CASES: 430660
+MISMATCHES: 0
+=== BENCHMARK (OMP_PROC_BIND=true OMP_PLACES=cores) ===
+OPENMP_MAX_THREADS: 16
+CONTENT: mixed   UNIT: GB/s (1e9 bytes per second)
+
+Size    |    Base DFA | Scalar Geom | AVX2 1-Core |   AVX2 Auto |        orlp
+4 KB    |        0.90 |        0.34 |       17.37 |       17.28 |        4.43
+64 KB   |        0.93 |        0.34 |       17.47 |       17.53 |        4.51
+64KB+1  |        0.93 |        0.34 |       17.45 |       11.37 |        4.51
+96 KB   |        0.92 |        0.34 |       17.48 |       12.91 |        4.51
+128 KB  |        0.93 |        0.34 |       17.91 |       14.36 |        4.52
+256 KB  |        0.94 |        0.34 |       17.33 |       25.63 |        4.30
+16 MB   |        0.92 |        0.34 |       15.55 |      126.05 |        4.47
+128 MB  |        0.92 |        0.34 |       13.67 |       93.42 |        4.24
+OPENMP_MAX_THREADS: 16
+CONTENT: ascii   UNIT: GB/s (1e9 bytes per second)
+
+Size    |    Base DFA | Scalar Geom | AVX2 1-Core |   AVX2 Auto |        orlp
+4 KB    |        2.03 |        0.34 |       17.41 |       17.31 |        4.46
+64 KB   |        2.05 |        0.34 |       17.47 |       17.52 |        4.51
+64KB+1  |        2.05 |        0.34 |       17.45 |       11.33 |        4.51
+96 KB   |        2.05 |        0.34 |       17.49 |       12.95 |        4.50
+128 KB  |        2.05 |        0.34 |       17.49 |       13.90 |        4.41
+256 KB  |        2.05 |        0.34 |       17.35 |       26.01 |        4.51
+16 MB   |        2.04 |        0.34 |       15.60 |      128.25 |        4.41
+128 MB  |        2.04 |        0.34 |       13.77 |       91.37 |        4.14

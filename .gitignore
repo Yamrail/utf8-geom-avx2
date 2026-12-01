@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# third-party comparator fetched by the user; never commit it
+orlp_utf8.h
+local_only/
+# build outputs
+fuzz_diff_test
+fuzz_diff_san
+utf8_geom_bench
+*.o
+utf8_gcp_auto_results_*/

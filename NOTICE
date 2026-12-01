@@ -1,0 +1,28 @@
+utf8-geom-avx2
+Copyright (C) 2026 YamRail
+Licensed under the GNU Affero General Public License v3.0 only (AGPL-3.0-only).
+
+PRIOR ART
+
+1. John Keiser and Daniel Lemire, "Validating UTF-8 In Less Than One
+   Instruction Per Byte", 2020 (arXiv:2010.03090; Software: Practice and
+   Experience). https://arxiv.org/abs/2010.03090
+
+   The AVX2 kernel in include/utf8_geom_avx2.h belongs to this lineage: it
+   classifies byte pairs with three 16-entry nibble tables looked up through
+   vpshufb (previous byte high nibble, previous byte low nibble, current byte
+   high nibble), ANDs the results, and checks third and fourth continuation
+   bytes with saturating subtraction. It is not claimed as a new technique.
+   The simdjson and simdutf libraries ship production implementations.
+
+BENCHMARK COMPARATORS (not distributed in this repository)
+
+2. Orson Peters, "A Better UTF-8 Automaton", 2026.
+   https://orlp.net/blog/utf8-dfa/
+   The "orlp Shift" column in data/ and report/ was measured with the
+   shift-DFA code published on that page. No license statement was found on
+   the page when this repository was prepared (2026-12-01), so none of that
+   code or its tables is included here. bench/utf8_geom_bench.c has an
+   optional ENABLE_ORLP_BENCH hook for users who fetch it themselves.
+   That page cites earlier shift-DFA work by Per Vognsen:
+   https://gist.github.com/pervognsen/218ea17743e1442e59bb60d29b1aa725
